@@ -68,7 +68,9 @@ export const actions = {
 	async get_user_status({ commit, dispatch }) {
 		try {
 			const data = await this.$axios.$post('/auth/user-info/')
-			umami.trackEvent('Logged in', data.username.split('_')[1])
+			if (typeof umami !== 'undefined') {
+				umami.trackEvent('Logged in', data.username.split('_')[1])
+			}
 			this.$auth.setUser(data.username.split('_')[1])
 			await commit('SET_SHOW_EXPORT', data.export)
 			await commit('SET_SHOW_DOWNLOAD', data.download)
@@ -82,9 +84,13 @@ export const actions = {
 		}
 	},
 	async user_logout({ commit, dispatch }) {
-		umami.trackEvent('Logged out', this.$auth.user)
+		if (typeof umami !== 'undefined') {
+			umami.trackEvent('Logged out', this.$auth.user)
+		}
 		this.$auth.logout()
-		this.$cookies.remove('c_uid')
+		if (this.$cookies) {
+			this.$cookies.remove('c_uid', process.env.ROUTER_BASE || '/insacog/')
+		}
 		this.$auth.$storage.setCookie('token_expiry', false)
 		await commit('SET_TOKEN_EXPIRY', '')
 		await this.dispatch('websocket_disconnect')
@@ -97,7 +103,9 @@ export const actions = {
 	async user_logout_server({ commit, dispatch }) {
 		this.$auth.logout()
 		this.$auth.$storage.setCookie('token_expiry', false)
-		this.$cookies.remove('c_uid')
+		if (this.$cookies) {
+			this.$cookies.remove('c_uid', process.env.ROUTER_BASE || '/insacog/')
+		}
 		await commit('SET_TOKEN_EXPIRY', '')
 	},
 	// async set_uploaded_metadata({ commit }) {

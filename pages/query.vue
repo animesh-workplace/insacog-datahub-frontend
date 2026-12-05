@@ -291,8 +291,11 @@ export default {
 	components: {},
 	methods: {
 		connect_websocket() {
+			const wsBaseUrl = process.env.WS_BASE_URL
+				? process.env.WS_BASE_URL.replace(/\/+$/, '')
+				: `${window.location.protocol === 'https:' ? 'wss://' : 'ws://'}${window.location.host}${(process.env.ROUTER_BASE || '/insacog/').replace(/\/+$/, '')}/wsa`
 			this.$options.sockets = new WebSocket(
-				`${process.env.WS_BASE_URL}/queryhub/`
+				`${wsBaseUrl}/queryhub/`
 			)
 			this.$options.sockets.onmessage = (event) => {
 				let websocket_data = JSON.parse(event.data)

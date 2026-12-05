@@ -58,7 +58,7 @@ export default {
 					if (parts.length === 2) return parts.pop().split(";").shift();
 				}
 				let token = getCookie("auth._refresh_token.local")
-				let image_link = 'http://localhost:8000/api'
+				let image_link = process.env.BASE_URL || '/insacog/api'
 				const formData = new FormData();
 				formData.append("file", file, file.name);
 				const request = new XMLHttpRequest();

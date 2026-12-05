@@ -1,9 +1,20 @@
+const ROUTER_BASE = process.env.ROUTER_BASE || '/insacog/'
+const ROUTER_BASE_TRIMMED = ROUTER_BASE.replace(/\/+$/, '')
+const API_BASE_URL = process.env.BASE_URL || `${ROUTER_BASE_TRIMMED}/api`
+const INTERNAL_API_URL = process.env.INTERNAL_API_URL || API_BASE_URL
+const COOKIE_SECURE = process.env.COOKIE_SECURE !== 'false'
+
 export default {
 	target: 'server',
 	loading: false,
+	env: {
+		ROUTER_BASE,
+		BASE_URL: API_BASE_URL,
+		WS_BASE_URL: process.env.WS_BASE_URL || '',
+	},
 	server: {
-		port: 3002,
-		// host: '0.0.0.0',
+		port: Number(process.env.PORT) || 3002,
+		host: process.env.HOST || '0.0.0.0',
 	},
 	/*
 	 ** Headers of the page
@@ -96,7 +107,7 @@ export default {
 			{
 				rel: 'icon',
 				type: 'image/x-icon',
-				href: `${process.env.ROUTER_BASE}/favicon.ico`,
+				href: `${ROUTER_BASE_TRIMMED}/favicon.ico`,
 			},
 		],
 		// script: [
@@ -165,7 +176,8 @@ export default {
 	 ** See https://axios.nuxtjs.org/options
 	 */
 	axios: {
-		baseURL: process.env.BASE_URL,
+		baseURL: INTERNAL_API_URL,
+		browserBaseURL: API_BASE_URL,
 	},
 	/*
 	 ** Nuxt validate module configuration
@@ -177,7 +189,7 @@ export default {
 	 ** Nuxt router module configuration
 	 */
 	router: {
-		base: process.env.ROUTER_BASE,
+		base: ROUTER_BASE,
 	},
 	/*
 	 ** Nuxt auth module configuration
@@ -187,6 +199,9 @@ export default {
 		cookie: {
 			options: {
 				expires: 7,
+				path: ROUTER_BASE,
+				sameSite: 'lax',
+				secure: COOKIE_SECURE,
 			},
 		},
 		strategies: {
