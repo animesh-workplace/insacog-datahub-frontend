@@ -21,6 +21,7 @@ export default {
 	 ** See https://nuxtjs.org/api/configuration-head
 	 */
 	head: {
+		htmlAttrs: { lang: 'en' },
 		title: 'INSACOG DataHub | National Institute of Biomedical Genomics',
 		meta: [
 			{ charset: 'utf-8' },
@@ -32,14 +33,27 @@ export default {
 				hid: 'description',
 				name: 'description',
 				content:
-					'INSACOG (Indian SARS-CoV-2 Consortium on Genomics or Indian SARS-CoV-2 Genetics Consortium) is the forum set up under the Ministry of Health and Family Welfare by the Government of India on 25 December 2020, to study and monitor genome sequencing and virus variation of circulating strains of COVID-19 in India. INSACOG works as a consortium of 10 national laboratories for genome sequencing located in different parts of India. All these 10 laboratories are required to share 5% of positive samples to INSACOG Data Hub for further research and studies. This is a national genomic sequencing database (INSACOG Data-Hub) center are appointed at National Institute of Biomedical Genomics (NIBMG)',
+					'INSACOG DataHub at BRIC-NIBMG stores and analyzes SARS-CoV-2 whole-genome sequences across India to monitor viral variants and lineages.',
+			},
+			{
+				name: 'theme-color',
+				content: '#ffffff',
+			},
+			{
+				name: 'apple-mobile-web-app-title',
+				content: 'INSACOG DataHub',
 			},
 			// Open Graph / Facebook
+			{
+				hid: 'og:site_name',
+				property: 'og:site_name',
+				content: 'INSACOG DataHub',
+			},
 			{
 				hid: 'og:type',
 				name: 'og:type',
 				property: 'og:type',
-				content: 'Website',
+				content: 'website',
 			},
 			{
 				hid: 'og:url',
@@ -59,14 +73,20 @@ export default {
 				name: 'og:description',
 				property: 'og:description',
 				content:
-					'INSACOG (Indian SARS-CoV-2 Consortium on Genomics or Indian SARS-CoV-2 Genetics Consortium) is the forum set up under the Ministry of Health and Family Welfare by the Government of India on 25 December 2020, to study and monitor genome sequencing and virus variation of circulating strains of COVID-19 in India. INSACOG works as a consortium of 10 national laboratories for genome sequencing located in different parts of India. All these 10 laboratories are required to share 5% of positive samples to INSACOG Data Hub for further research and studies. This is a national genomic sequencing database (INSACOG Data-Hub) center are appointed at National Institute of Biomedical Genomics (NIBMG)',
+					'INSACOG DataHub at BRIC-NIBMG stores and analyzes SARS-CoV-2 whole-genome sequences across India to monitor viral variants and lineages.',
 			},
 			{
 				hid: 'og:image',
 				name: 'og:image',
 				property: 'og:image',
 				content:
-					'https://repository-images.githubusercontent.com/342469060/849ca85d-e631-4ab1-83d0-55f78fc9c616',
+					'https://research.nibmg.ac.in/insacog/og_image.png',
+			},
+			{
+				hid: 'og:image:alt',
+				property: 'og:image:alt',
+				content:
+					'INSACOG DataHub — Indian SARS-CoV-2 Genomics Consortium',
 			},
 			// Twitter
 			{
@@ -93,21 +113,46 @@ export default {
 				name: 'twitter:description',
 				property: 'twitter:description',
 				content:
-					'INSACOG (Indian SARS-CoV-2 Consortium on Genomics or Indian SARS-CoV-2 Genetics Consortium) is the forum set up under the Ministry of Health and Family Welfare by the Government of India on 25 December 2020, to study and monitor genome sequencing and virus variation of circulating strains of COVID-19 in India. INSACOG works as a consortium of 10 national laboratories for genome sequencing located in different parts of India. All these 10 laboratories are required to share 5% of positive samples to INSACOG Data Hub for further research and studies. This is a national genomic sequencing database (INSACOG Data-Hub) center are appointed at National Institute of Biomedical Genomics (NIBMG)',
+					'INSACOG DataHub at BRIC-NIBMG stores and analyzes SARS-CoV-2 whole-genome sequences across India to monitor viral variants and lineages.',
 			},
 			{
 				hid: 'twitter:image',
 				name: 'twitter:image',
 				property: 'twitter:image',
 				content:
-					'https://repository-images.githubusercontent.com/342469060/849ca85d-e631-4ab1-83d0-55f78fc9c616',
+					'https://research.nibmg.ac.in/insacog/og_image.png',
+			},
+			{
+				hid: 'twitter:image:alt',
+				name: 'twitter:image:alt',
+				content:
+					'INSACOG DataHub — Indian SARS-CoV-2 Genomics Consortium',
 			},
 		],
 		link: [
 			{
 				rel: 'icon',
-				type: 'image/x-icon',
+				type: 'image/png',
+				sizes: '96x96',
+				href: `${ROUTER_BASE_TRIMMED}/favicon-96x96.png`,
+			},
+			{
+				rel: 'icon',
+				type: 'image/svg+xml',
+				href: `${ROUTER_BASE_TRIMMED}/favicon.svg`,
+			},
+			{
+				rel: 'shortcut icon',
 				href: `${ROUTER_BASE_TRIMMED}/favicon.ico`,
+			},
+			{
+				rel: 'apple-touch-icon',
+				sizes: '180x180',
+				href: `${ROUTER_BASE_TRIMMED}/apple-touch-icon.png`,
+			},
+			{
+				rel: 'manifest',
+				href: `${ROUTER_BASE_TRIMMED}/site.webmanifest`,
 			},
 		],
 		// script: [

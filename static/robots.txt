@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /insacog/
+Allow: /insacog/query
+Disallow: /insacog/admin/
+Disallow: /insacog/api/
+Disallow: /insacog/wsa/
+Disallow: /insacog/login
+Disallow: /insacog/my_data
+Disallow: /insacog/upload
+
+Sitemap: https://research.nibmg.ac.in/insacog/sitemap.xml

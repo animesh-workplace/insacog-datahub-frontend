@@ -112,6 +112,12 @@ import { mapFields } from 'vuex-map-fields'
 import Table from '@/components/table/table-advanced.vue'
 
 export default {
+	head() {
+		return {
+			title: 'My Data — INSACOG DataHub',
+			meta: [{ hid: 'robots', name: 'robots', content: 'noindex, nofollow' }],
+		}
+	},
 	name: 'my_data',
 	layout: 'normal2',
 	middleware: ['auth', 'auth_logout'],

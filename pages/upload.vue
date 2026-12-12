@@ -362,6 +362,12 @@ import SequenceUpload from "@/components/upload/sequence-upload.vue"
 import LoginLayout from "@/components/authentication/login-layout.vue"
 
 export default {
+	head() {
+		return {
+			title: 'Upload — INSACOG DataHub',
+			meta: [{ hid: 'robots', name: 'robots', content: 'noindex, nofollow' }],
+		}
+	},
 	name: 'upload',
 	layout: 'normal2',
 	middleware: ['auth', 'auth_logout'],

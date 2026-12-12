@@ -10,6 +10,12 @@ import MapChart from '@/components/charts/map-chart-landing.vue'
 import Carousel from '@/components/institutes/institute-carousel.vue'
 
 export default {
+	head() {
+		return {
+			title: 'Login — INSACOG DataHub',
+			meta: [{ hid: 'robots', name: 'robots', content: 'noindex, nofollow' }],
+		}
+	},
 	name: 'login',
 	layout: 'normal2',
 	middleware: ['redirect_page'],

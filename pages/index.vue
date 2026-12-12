@@ -70,6 +70,9 @@
 					</div>
 
 					<div class="pb-3">
+						<h1 class="title is-4 has-text-centered mb-4">
+							INSACOG DataHub — Indian SARS-CoV-2 Genomics Consortium
+						</h1>
 						<p align="justify">
 							The Indian SARS-CoV-2 Genomics Consortium (INSACOG),
 							a consortium of 52 Laboratories is a Pan-India
@@ -357,6 +360,34 @@ import Carousel from '@/components/institutes/institute-carousel.vue'
 import ThemeRiverChart from '@/components/charts/themeriver-chart.vue'
 
 export default {
+	head() {
+		return {
+			link: [
+				{
+					rel: 'canonical',
+					href: 'https://research.nibmg.ac.in/insacog/',
+				},
+			],
+			script: [
+				{
+					type: 'application/ld+json',
+					json: {
+						'@context': 'https://schema.org',
+						'@type': 'Dataset',
+						name: 'INSACOG DataHub — Indian SARS-CoV-2 Genomics Consortium',
+						description:
+							'Pan-India SARS-CoV-2 whole-genome sequencing and genomic surveillance database maintained at BRIC-NIBMG.',
+						url: 'https://research.nibmg.ac.in/insacog/',
+						creator: {
+							'@type': 'Organization',
+							name: 'National Institute of Biomedical Genomics (BRIC-NIBMG)',
+							url: 'https://www.nibmg.ac.in',
+						},
+					},
+				},
+			],
+		}
+	},
 	name: 'landing',
 	layout: 'normal2',
 	middleware: ['guest'],

@@ -10,6 +10,9 @@
 						/>
 					</figure>
 				</div>
+				<h1 class="title is-4 has-text-centered mb-4">
+					INSACOG QueryHub — SARS-CoV-2 Variant &amp; Lineage Explorer
+				</h1>
 				<p align="justify">
 					The INSACOG QueryHub enables the user to query across the
 					SARS-CoV-2 genome sequences present at INSACOG DataHub. The
@@ -273,6 +276,64 @@
 import { isEmpty, startCase, map, toUpper } from 'lodash'
 
 export default {
+	head() {
+		const title = 'INSACOG QueryHub — SARS-CoV-2 Variant & Lineage Explorer | BRIC-NIBMG'
+		const description =
+			'Query SARS-CoV-2 genome sequences, variants, and Pango lineages across India in INSACOG QueryHub at BRIC-NIBMG.'
+		const url = 'https://research.nibmg.ac.in/insacog/query'
+		return {
+			title,
+			meta: [
+				{
+					hid: 'description',
+					name: 'description',
+					content: description,
+				},
+				{
+					hid: 'og:url',
+					name: 'og:url',
+					property: 'og:url',
+					content: url,
+				},
+				{
+					hid: 'og:title',
+					name: 'og:title',
+					property: 'og:title',
+					content: title,
+				},
+				{
+					hid: 'og:description',
+					name: 'og:description',
+					property: 'og:description',
+					content: description,
+				},
+				{
+					hid: 'twitter:url',
+					name: 'twitter:url',
+					property: 'twitter:url',
+					content: url,
+				},
+				{
+					hid: 'twitter:title',
+					name: 'twitter:title',
+					property: 'twitter:title',
+					content: title,
+				},
+				{
+					hid: 'twitter:description',
+					name: 'twitter:description',
+					property: 'twitter:description',
+					content: description,
+				},
+			],
+			link: [
+				{
+					rel: 'canonical',
+					href: url,
+				},
+			],
+		}
+	},
 	layout: 'query',
 	name: 'query-hub',
 	middleware: ['guest'],
