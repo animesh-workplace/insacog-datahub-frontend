@@ -36,6 +36,11 @@ export default {
 					'INSACOG DataHub at BRIC-NIBMG stores and analyzes SARS-CoV-2 whole-genome sequences across India to monitor viral variants and lineages.',
 			},
 			{
+				hid: 'robots',
+				name: 'robots',
+				content: 'index, follow',
+			},
+			{
 				name: 'theme-color',
 				content: '#ffffff',
 			},
@@ -44,6 +49,11 @@ export default {
 				content: 'INSACOG DataHub',
 			},
 			// Open Graph / Facebook
+			{
+				hid: 'og:locale',
+				property: 'og:locale',
+				content: 'en_IN',
+			},
 			{
 				hid: 'og:site_name',
 				property: 'og:site_name',
@@ -81,6 +91,16 @@ export default {
 				property: 'og:image',
 				content:
 					'https://research.nibmg.ac.in/insacog/og_image.png',
+			},
+			{
+				hid: 'og:image:width',
+				property: 'og:image:width',
+				content: '1200',
+			},
+			{
+				hid: 'og:image:height',
+				property: 'og:image:height',
+				content: '630',
 			},
 			{
 				hid: 'og:image:alt',
@@ -131,6 +151,11 @@ export default {
 		],
 		link: [
 			{
+				hid: 'canonical',
+				rel: 'canonical',
+				href: 'https://research.nibmg.ac.in/insacog/',
+			},
+			{
 				rel: 'icon',
 				type: 'image/png',
 				sizes: '96x96',
@@ -155,6 +180,29 @@ export default {
 				href: `${ROUTER_BASE_TRIMMED}/site.webmanifest`,
 			},
 		],
+		script: [
+			{
+				hid: 'json-ld-schema',
+				type: 'application/ld+json',
+				innerHTML: JSON.stringify({
+					'@context': 'https://schema.org',
+					'@type': 'WebSite',
+					name: 'INSACOG DataHub',
+					alternateName: 'Indian SARS-CoV-2 Genomics Consortium DataHub',
+					url: 'https://research.nibmg.ac.in/insacog/',
+					description:
+						'INSACOG DataHub at BRIC-NIBMG stores and analyzes SARS-CoV-2 whole-genome sequences across India to monitor viral variants and lineages.',
+					publisher: {
+						'@type': 'Organization',
+						name: 'BRIC-NIBMG (National Institute of Biomedical Genomics)',
+						url: 'https://www.nibmg.ac.in/',
+					},
+				}),
+			},
+		],
+		__dangerouslyDisableSanitizersByTagID: {
+			'json-ld-schema': ['innerHTML'],
+		},
 		// script: [
 		// 	{
 		// 		async: true,
@@ -272,6 +320,7 @@ export default {
 	 ** See https://nuxtjs.org/api/configuration-build/
 	 */
 	build: {
+		extractCSS: true,
 		transpile: [/echarts/, /zrender/],
 		babel: {
 			plugins: [
